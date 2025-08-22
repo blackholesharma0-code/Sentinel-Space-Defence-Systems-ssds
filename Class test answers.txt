@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.O.C.C. - Satellite Operations Control Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&display=swap');
+        
+        :root {
+            --space-blue: #0a1128;
+            --cosmic-purple: #4a00e0;
+            --warning-orange: #ff6b35;
+            --danger-red: #dc2626;
+            --success-green: #10b981;
+        }
+        
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, #0a1128 0%, #1a365d 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .danger-glow {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.4);
+        }
+        
+        .success-glow {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .terminal {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #374151;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent mb-2">
+                S.O.C.C. - SATELLITE OPERATIONS CONTROL CENTER
+            </h1>
+            <p class="text-gray-400">Integrated AI Systems for Space Defense</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Status Panel -->
+            <div class="bg-gray-900 rounded-lg p-4 glow">
+                <h2 class="text-lg font-bold mb-3">SYSTEM STATUS</h2>
+                <div class="space-y-2">
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2 pulse"></div>
+                        <span>Threat Response: <span class="text-green-400">Online</span></span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2 pulse"></div>
+                        <span>Mesh Network: <span class="text-green-400">Online</span></span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-2 h-2 bg-green-500 rounded-full mr-2 pulse"></div>
+                        <span>Cyber Defense: <span class="text-green-400">Online</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Threat Counter -->
+            <div class="bg-gray-900 rounded-lg p-4 text-center glow">
+                <h2 class="text-lg font-bold mb-2">ACTIVE THREATS</h2>
+                <div class="text-3xl font-bold text-red-400" id="threatCount">2</div>
+                <div class="text-sm text-gray-400">Detected in orbit</div>
+            </div>
+
+            <!-- Network Health -->
+            <div class="bg-gray-900 rounded-lg p-4 text-center glow">
+                <h2 class="text-lg font-bold mb-2">NETWORK HEALTH</h2>
+                <div class="text-3xl font-bold text-green-400">98%</div>
+                <div class="text-sm text-gray-400">Optimal performance</div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- AI Threat Response System -->
+            <div class="bg-gray-900 rounded-lg p-5 glow">
+                <h2 class="text-xl font-bold mb-4 text-blue-400">AI THREAT RESPONSE</h2>
+                <div class="space-y-3 mb-4">
+                    <div>
+                        <label class="block text-sm mb-1">Speed (km/s)</label>
+                        <input type="range" min="0" max="30" value="12" class="w-full" id="speedSlider">
+                        <div class="text-xs text-gray-400" id="speedValue">12 km/s</div>
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-1">Size (m)</label>
+                        <input type="range" min="0" max="50" value="18" class="w-full" id="sizeSlider">
+                        <div class="text-xs text-gray-400" id="sizeValue">18 m</div>
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-1">Angle (°)</label>
+                        <input type="range" min="0" max="360" value="45" class="w-full" id="angleSlider">
+                        <div class="text-xs text-gray-400" id="angleValue">45°</div>
+                    </div>
+                </div>
+                <button onclick="analyzeThreat()" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded font-bold transition-colors">
+                    ANALYZE THREAT
+                </button>
+                <div class="mt-4 p-3 bg-gray-800 rounded terminal" id="threatOutput">
+                    > Threat assessment ready
+                </div>
+            </div>
+
+            <!-- Secure Mesh Communication -->
+            <div class="bg-gray-900 rounded-lg p-5 glow">
+                <h2 class="text-xl font-bold mb-4 text-purple-400">MESH COMMUNICATION</h2>
+                <div class="mb-4">
+                    <label class="block text-sm mb-1">Message</label>
+                    <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-sm" id="messageInput" value="Status check - all systems nominal">
+                    <div class="flex space-x-2 mt-2">
+                        <select class="flex-1 bg-gray-800 border border-gray-600 rounded px-2 py-1 text-sm" id="nodeSelect">
+                            <option>SAT-01 (Primary)</option>
+                            <option>SAT-02 (Backup)</option>
+                            <option>SAT-03 (Relay)</option>
+                        </select>
+                        <button onclick="sendMessage()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm">
+                            SEND
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3 bg-gray-800 rounded terminal h-32 overflow-y-auto" id="meshOutput">
+                    > Mesh network initialized
+                    > 3 nodes online
+                    > Encryption active
+                </div>
+            </div>
+
+            <!-- Cyber Defense Simulation -->
+            <div class="bg-gray-900 rounded-lg p-5 glow">
+                <h2 class="text-xl font-bold mb-4 text-red-400">CYBER DEFENSE</h2>
+                <div class="mb-4">
+                    <label class="block text-sm mb-1">Command Input</label>
+                    <input type="text" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-sm" id="commandInput" value="AUTH-ACCESS-SECURE">
+                    <div class="mt-2">
+                        <button onclick="checkCommand()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 px-4 rounded font-bold transition-colors">
+                            VALIDATE COMMAND
+                        </button>
+                    </div>
+                </div>
+                <div class="p-3 bg-gray-800 rounded terminal h-32 overflow-y-auto" id="cyberOutput">
+                    > Defense systems armed
+                    > Pattern recognition active
+                    > Monitoring command traffic
+                </div>
+            </div>
+        </div>
+
+        <!-- System Log -->
+        <div class="mt-6 bg-gray-900 rounded-lg p-5 glow">
+            <h2 class="text-xl font-bold mb-3 text-yellow-400">SYSTEM LOG</h2>
+            <div class="terminal h-40 overflow-y-auto p-3" id="systemLog">
+                > System initialized at 08:00:00 UTC
+                > All subsystems operational
+                > Threat detection active
+                > Mesh network established
+                > Cyber defense online
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize sliders
+        const speedSlider = document.getElementById('speedSlider');
+        const sizeSlider = document.getElementById('sizeSlider');
+        const angleSlider = document.getElementById('angleSlider');
+        
+        speedSlider.addEventListener('input', () => {
+            document.getElementById('speedValue').textContent = `${speedSlider.value} km/s`;
+        });
+        
+        sizeSlider.addEventListener('input', () => {
+            document.getElementById('sizeValue').textContent = `${sizeSlider.value} m`;
+        });
+        
+        angleSlider.addEventListener('input', () => {
+            document.getElementById('angleValue').textContent = `${angleSlider.value}°`;
+        });
+
+        // AI Threat Response System
+        function analyzeThreat() {
+            const speed = parseInt(speedSlider.value);
+            const size = parseInt(sizeSlider.value);
+            const angle = parseInt(angleSlider.value);
+            
+            let threatLevel = 'LOW';
+            let confidence = Math.floor(Math.random() * 20) + 80;
+            let recommendation = 'Continue monitoring';
+            
+            const threatScore = (speed * 0.4) + (size * 0.3) + ((360 - Math.abs(angle - 180)) * 0.3);
+            
+            if (threatScore > 40) {
+                threatLevel = 'CRITICAL';
+                recommendation = 'Execute emergency evasion protocol';
+            } else if (threatScore > 25) {
+                threatLevel = 'HIGH';
+                recommendation = 'Prepare for evasive maneuvers';
+            } else if (threatScore > 15) {
+                threatLevel = 'MEDIUM';
+                recommendation = 'Monitor closely, ready contingency';
+            }
+            
+            const output = `> THREAT ASSESSMENT COMPLETE
+> Level: ${threatLevel}
+> Confidence: ${confidence}%
+> Recommendation: ${recommendation}
+> Speed: ${speed} km/s | Size: ${size} m | Angle: ${angle}°`;
+            
+            document.getElementById('threatOutput').textContent = output;
+            addToLog(`Threat analysis: ${threatLevel} level detected`);
+        }
+
+        // Secure Mesh Communication
+        function sendMessage() {
+            const message = document.getElementById('messageInput').value;
+            const node = document.getElementById('nodeSelect').value;
+            const encrypted = btoa(message);
+            
+            const output = `> MESSAGE SENT TO ${node}
+> Encrypted: ${encrypted}
+> Route: SAT-01 → SAT-03 → ${node.split(' ')[0]}
+> Status: Delivered successfully
+> Key rotation: Completed`;
+            
+            document.getElementById('meshOutput').textContent = output;
+            addToLog(`Message sent via mesh network to ${node}`);
+        }
+
+        // Cyber Defense Simulation
+        function checkCommand() {
+            const command = document.getElementById('commandInput').value;
+            const validPatterns = ['AUTH-', 'SECURE-', 'ACCESS-', 'VALID-'];
+            let isValid = validPatterns.some(pattern => command.includes(pattern));
+            let response = '> COMMAND VALID: Processing authorized';
+            
+            if (!isValid) {
+                isValid = false;
+                response = `> SECURITY ALERT: Invalid command pattern
+> Command: ${command}
+> Action: Triggered isolation mode
+> Logging intrusion attempt`;
+            }
+            
+            document.getElementById('cyberOutput').textContent = response;
+            addToLog(isValid ? 'Command validated successfully' : 'Security alert: Invalid command detected');
+        }
+
+        // System logging
+        function addToLog(message) {
+            const log = document.getElementById('systemLog');
+            const timestamp = new Date().toLocaleTimeString();
+            log.textContent += `\n> [${timestamp}] ${message}`;
+            log.scrollTop = log.scrollHeight;
+        }
+
+        // Simulate random events
+        setInterval(() => {
+            const threatCount = Math.floor(Math.random() * 4);
+            document.getElementById('threatCount').textContent = threatCount;
+            
+            if (threatCount > 0 && Math.random() > 0.7) {
+                addToLog(`Detected ${threatCount} potential threat(s) in sector`);
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
